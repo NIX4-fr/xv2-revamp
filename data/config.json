@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-27T18:25:14Z",
+  "updatedAt": "2026-11-27T18:25:30Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -67,7 +67,15 @@
       "installPath": "",
       "extract": true,
       "playable": false,
-      "release": null
+      "release": {
+        "version": "4.8",
+        "date": "2026-11-27",
+        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline & online).",
+        "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-xv2-patcher-v4.8/XV2.Patcher.4.8.zip",
+        "fileName": "XV2 Patcher 4.8.zip",
+        "size": 790070,
+        "sha256": "01c725cf6d5eca738f711ad4a67859db86e5ab2784f353c0921fe4f54f6e7b89"
+      }
     }
   ],
   "news": [],
