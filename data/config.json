@@ -1,11 +1,26 @@
 {
   "schema": 1,
-  "updatedAt": "",
-  "server": "",
+  "updatedAt": "2026-11-27T17:57:24Z",
+  "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
-  "discordClientId": "",
+  "discordClientId": "1575916672081076437",
   "presenceImage": "",
-  "links": { "discord": "", "youtube": "", "twitter": "", "website": "" },
+  "links": {
+    "discord": "",
+    "youtube": "",
+    "twitter": "",
+    "website": ""
+  },
+  "launcher": {
+    "version": "1.1.0",
+    "date": "2026-11-27",
+    "notes": "",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.1.0/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.1.0",
+    "fileName": "Xenoverse-2-Revamp-Launcher.exe",
+    "size": 8370176,
+    "sha256": "87ef3b04dd522a36b271c8efba739b93bb78c5d4e3a4af45b149b25388dbaff3"
+  },
   "packages": [],
   "news": [],
   "admins": []
