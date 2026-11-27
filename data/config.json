@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-27T18:06:01Z",
+  "updatedAt": "2026-11-27T18:09:20Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -10,6 +10,11 @@
     "youtube": "",
     "twitter": "",
     "website": ""
+  },
+  "vanilla": {
+    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
+    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
+    "accent": "#595959"
   },
   "launcher": {
     "version": "1.1.0",
