@@ -1,0 +1,5 @@
+*.exe
+*.part
+*.xv2tmp
+/launcher/web/*.bak
+upload-to-github.bat

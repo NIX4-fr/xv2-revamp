@@ -1,0 +1,27 @@
+# Render Blueprint — Xenoverse 2 Revamp Launcher server (free plan is enough)
+services:
+  - type: web
+    name: xv2-revamp-server
+    runtime: go
+    plan: free
+    rootDir: server
+    buildCommand: go build -o app .
+    startCommand: ./app
+    healthCheckPath: /healthz
+    envVars:
+      - key: GITHUB_REPO          # e.g. yourname/xv2-revamp
+        sync: false
+      - key: GITHUB_TOKEN         # fine-grained token: Contents = Read and write on this repo
+        sync: false
+      - key: GITHUB_BRANCH
+        value: main
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: ADMIN_DISCORD_IDS    # owners (comma separated Discord IDs) — can't be removed from the app
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SECRETS_KEY          # encrypts data/secrets.bin (access keys) — never change it after first use
+        generateValue: true
