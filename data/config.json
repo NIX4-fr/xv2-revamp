@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-27T18:25:30Z",
+  "updatedAt": "2026-11-27T18:25:51Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -17,14 +17,14 @@
     "accent": "#001f1c"
   },
   "launcher": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "date": "2026-11-27",
-    "notes": "",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.1.0/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.1.0",
+    "notes": "• قريباً: عد تنازلي لـ Revamp\n• اللعب بالمودات أونلاين وأوفلاين\n• XV2 Patcher 4.8 للتحميل من اللانشر\n\n• Coming soon: Revamp countdown\n• Play with mods online & offline\n• XV2 Patcher 4.8 download",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.2.0/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.2.0",
     "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 8370176,
-    "sha256": "87ef3b04dd522a36b271c8efba739b93bb78c5d4e3a4af45b149b25388dbaff3"
+    "size": 8398336,
+    "sha256": "6c6a37bafee33568d891d4aba3ea790d161907218328394b1de9811413a527b3"
   },
   "packages": [
     {
