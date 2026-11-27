@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-27T18:13:13Z",
+  "updatedAt": "2026-11-27T18:25:05Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -26,7 +26,22 @@
     "size": 8370176,
     "sha256": "87ef3b04dd522a36b271c8efba739b93bb78c5d4e3a4af45b149b25388dbaff3"
   },
-  "packages": [],
+  "packages": [
+    {
+      "id": "revamp",
+      "type": "files",
+      "name": "Revamp",
+      "label": "",
+      "locked": false,
+      "comingSoon": true,
+      "enabled": true,
+      "installRoot": "game",
+      "installPath": "",
+      "extract": true,
+      "playable": true,
+      "release": null
+    }
+  ],
   "news": [],
   "admins": [
     {
