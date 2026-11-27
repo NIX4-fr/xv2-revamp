@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-27T18:25:13Z",
+  "updatedAt": "2026-11-27T18:25:14Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -54,6 +54,19 @@
       "installPath": "",
       "extract": true,
       "playable": true,
+      "release": null
+    },
+    {
+      "id": "xv2-patcher",
+      "type": "patcher",
+      "name": "XV2 Patcher",
+      "label": "",
+      "locked": false,
+      "enabled": true,
+      "installRoot": "game",
+      "installPath": "",
+      "extract": true,
+      "playable": false,
       "release": null
     }
   ],
