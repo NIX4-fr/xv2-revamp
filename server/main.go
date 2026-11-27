@@ -127,7 +127,8 @@ type Package struct {
 	Exe         string   `json:"exe,omitempty"` // tool: program to open, relative to the install folder
 	Locked      bool     `json:"locked"`        // needs an access key; uploaded files are encrypted
 	Icon        string   `json:"icon,omitempty"`
-	Banner      string   `json:"banner,omitempty"`
+	Banner      string   `json:"banner,omitempty"` // background image shown when this entry is selected
+	Accent      string   `json:"accent,omitempty"` // theme colour (#rrggbb)
 	Enabled     bool     `json:"enabled"`
 	InstallRoot string   `json:"installRoot"`
 	InstallPath string   `json:"installPath"`
@@ -159,17 +160,42 @@ type AdminEntry struct {
 	Date    string `json:"date,omitempty"`
 }
 
+// Theme of the built-in "original game" (vanilla) entry.
+type VanillaTheme struct {
+	Name        string `json:"name,omitempty"`
+	Label       string `json:"label,omitempty"`
+	Description string `json:"description,omitempty"`
+	Icon        string `json:"icon,omitempty"`
+	Banner      string `json:"banner,omitempty"`
+	Accent      string `json:"accent,omitempty"`
+}
+
+// The launcher itself, published from the admin panel. Players' launchers update to it.
+type LauncherRelease struct {
+	Version  string `json:"version"`
+	Date     string `json:"date"`
+	Notes    string `json:"notes"`
+	URL      string `json:"url"`
+	Page     string `json:"page"`
+	FileName string `json:"fileName"`
+	Size     int64  `json:"size"`
+	SHA256   string `json:"sha256"`
+}
+
 type Config struct {
-	Schema          int          `json:"schema"`
-	UpdatedAt       string       `json:"updatedAt"`
-	Server          string       `json:"server"`
-	Background      string       `json:"background"`
-	DiscordClientID string       `json:"discordClientId"`
-	PresenceImage   string       `json:"presenceImage"`
-	Links           Links        `json:"links"`
-	Packages        []Package    `json:"packages"`
-	News            []News       `json:"news"`
-	Admins          []AdminEntry `json:"admins"`
+	Schema          int              `json:"schema"`
+	UpdatedAt       string           `json:"updatedAt"`
+	Server          string           `json:"server"`
+	Background      string           `json:"background"`
+	Accent          string           `json:"accent,omitempty"`
+	DiscordClientID string           `json:"discordClientId"`
+	PresenceImage   string           `json:"presenceImage"`
+	Links           Links            `json:"links"`
+	Vanilla         *VanillaTheme    `json:"vanilla,omitempty"`
+	Launcher        *LauncherRelease `json:"launcher,omitempty"`
+	Packages        []Package        `json:"packages"`
+	News            []News           `json:"news"`
+	Admins          []AdminEntry     `json:"admins"`
 }
 
 func defaultConfig() Config {
@@ -335,16 +361,26 @@ func (g *GH) releaseByTag(tag string) (*ghRelease, error) {
 	return &r, nil
 }
 
-func (g *GH) createRelease(tag, name, body string, prerelease bool) (*ghRelease, error) {
+// createRelease makes a GitHub release. Only launcher releases are marked "latest",
+// so github.com/<repo>/releases/latest always points at the newest launcher.
+func (g *GH) createRelease(tag, name, body string, latest bool) (*ghRelease, error) {
 	var r ghRelease
 	err := g.jsonCall("POST", fmt.Sprintf("%s/repos/%s/releases", g.env.GitHubAPI, g.env.Repo), map[string]any{
 		"tag_name":         tag,
 		"target_commitish": g.env.Branch,
 		"name":             name,
 		"body":             body,
-		"prerelease":       prerelease,
+		"make_latest":      map[bool]string{true: "true", false: "false"}[latest],
 	}, &r)
 	return &r, err
+}
+
+func (g *GH) updateRelease(id int64, name, body string, latest bool) error {
+	return g.jsonCall("PATCH", fmt.Sprintf("%s/repos/%s/releases/%d", g.env.GitHubAPI, g.env.Repo, id), map[string]any{
+		"name":        name,
+		"body":        body,
+		"make_latest": map[bool]string{true: "true", false: "false"}[latest],
+	}, nil)
 }
 
 func (g *GH) deleteAsset(id int64) error {
@@ -777,6 +813,7 @@ func clip(s string, n int) string {
 func (a *App) handleConfigUpdate(w http.ResponseWriter, r *http.Request, s *Session) {
 	var in struct {
 		Background      *string `json:"background"`
+		Accent          *string `json:"accent"`
 		DiscordClientID *string `json:"discordClientId"`
 		PresenceImage   *string `json:"presenceImage"`
 		Links           *Links  `json:"links"`
@@ -791,6 +828,14 @@ func (a *App) handleConfigUpdate(w http.ResponseWriter, r *http.Request, s *Sess
 			return
 		}
 	}
+	var accent string
+	if in.Accent != nil {
+		var ok bool
+		if accent, ok = cleanColor(*in.Accent); !ok {
+			fail(w, 400, "BAD_COLOR", *in.Accent)
+			return
+		}
+	}
 	if in.Links != nil {
 		for _, u := range []string{in.Links.Discord, in.Links.YouTube, in.Links.Twitter, in.Links.Website} {
 			if !validURL(strings.TrimSpace(u)) {
@@ -802,6 +847,9 @@ func (a *App) handleConfigUpdate(w http.ResponseWriter, r *http.Request, s *Sess
 	c, err := a.store.Update("Update launcher settings ("+s.Name+")", func(c *Config) error {
 		if in.Background != nil {
 			c.Background = strings.TrimSpace(*in.Background)
+		}
+		if in.Accent != nil {
+			c.Accent = accent
 		}
 		if in.DiscordClientID != nil {
 			c.DiscordClientID = clip(*in.DiscordClientID, 32)
@@ -1038,6 +1086,7 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		Locked      *bool  `json:"locked"`
 		Icon        string `json:"icon"`
 		Banner      string `json:"banner"`
+		Accent      string `json:"accent"`
 		Enabled     *bool  `json:"enabled"`
 		InstallRoot string `json:"installRoot"`
 		InstallPath string `json:"installPath"`
@@ -1084,6 +1133,11 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		fail(w, 400, "BAD_URL", "")
 		return
 	}
+	accent, ok := cleanColor(in.Accent)
+	if !ok {
+		fail(w, 400, "BAD_COLOR", in.Accent)
+		return
+	}
 	var saved Package
 	c, err := a.store.Update("Save package "+in.Name+" ("+s.Name+")", func(c *Config) error {
 		i := -1
@@ -1112,7 +1166,7 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 			p.Locked = *in.Locked
 		}
 		p.Name, p.Label, p.Description = in.Name, in.Label, in.Description
-		p.Icon, p.Banner = strings.TrimSpace(in.Icon), strings.TrimSpace(in.Banner)
+		p.Icon, p.Banner, p.Accent = strings.TrimSpace(in.Icon), strings.TrimSpace(in.Banner), accent
 		p.InstallRoot, p.InstallPath = in.InstallRoot, ip
 		if in.Enabled != nil {
 			p.Enabled = *in.Enabled
@@ -1300,6 +1354,9 @@ func main() {
 	mux.HandleFunc("/api/admin/keys/list", app.requireAdmin(app.handleKeysList))
 	mux.HandleFunc("/api/admin/keys/edit", app.requireAdmin(app.handleKeysEdit))
 	mux.HandleFunc("/api/keys/content", app.handleKeyContent)
+	mux.HandleFunc("/api/admin/vanilla", app.requireAdmin(app.handleVanilla))
+	mux.HandleFunc("/api/admin/launcher", app.requireAdmin(app.handleLauncherPublish))
+	mux.HandleFunc("/download", app.handleDownload)
 
 	log.Printf("XV2 Revamp server on :%s  public=%s  repo=%s@%s  admins=%d", env.Port, env.PublicURL, env.Repo, env.Branch, len(env.Admins))
 	srv := &http.Server{Addr: ":" + env.Port, Handler: logRequests(mux), ReadHeaderTimeout: 20 * time.Second}
