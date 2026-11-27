@@ -128,7 +128,9 @@ type Package struct {
 	Locked      bool     `json:"locked"`        // needs an access key; uploaded files are encrypted
 	Icon        string   `json:"icon,omitempty"`
 	Banner      string   `json:"banner,omitempty"` // background image shown when this entry is selected
-	Accent      string   `json:"accent,omitempty"` // theme colour (#rrggbb)
+	Accent      string   `json:"accent,omitempty"`
+	ComingSoon  bool     `json:"comingSoon,omitempty"` // shows "Coming soon" + a countdown, hides the download
+	ReleaseAt   string   `json:"releaseAt,omitempty"`  // RFC3339 (UTC) release date for the countdown // theme colour (#rrggbb)
 	Enabled     bool     `json:"enabled"`
 	InstallRoot string   `json:"installRoot"`
 	InstallPath string   `json:"installPath"`
@@ -1087,6 +1089,8 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		Icon        string `json:"icon"`
 		Banner      string `json:"banner"`
 		Accent      string `json:"accent"`
+		ComingSoon  *bool  `json:"comingSoon"`
+		ReleaseAt   string `json:"releaseAt"`
 		Enabled     *bool  `json:"enabled"`
 		InstallRoot string `json:"installRoot"`
 		InstallPath string `json:"installPath"`
@@ -1138,6 +1142,15 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		fail(w, 400, "BAD_COLOR", in.Accent)
 		return
 	}
+	releaseAt := strings.TrimSpace(in.ReleaseAt)
+	if releaseAt != "" {
+		t, err := time.Parse(time.RFC3339, releaseAt)
+		if err != nil {
+			fail(w, 400, "BAD_DATE", releaseAt)
+			return
+		}
+		releaseAt = t.UTC().Format(time.RFC3339)
+	}
 	var saved Package
 	c, err := a.store.Update("Save package "+in.Name+" ("+s.Name+")", func(c *Config) error {
 		i := -1
@@ -1167,6 +1180,10 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		}
 		p.Name, p.Label, p.Description = in.Name, in.Label, in.Description
 		p.Icon, p.Banner, p.Accent = strings.TrimSpace(in.Icon), strings.TrimSpace(in.Banner), accent
+		if in.ComingSoon != nil {
+			p.ComingSoon = *in.ComingSoon
+		}
+		p.ReleaseAt = releaseAt
 		p.InstallRoot, p.InstallPath = in.InstallRoot, ip
 		if in.Enabled != nil {
 			p.Enabled = *in.Enabled
