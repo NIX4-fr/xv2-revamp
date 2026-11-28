@@ -5,7 +5,7 @@ package main
 //
 // The admin's launcher splits the payload into parts, encrypts them itself
 // (one continuous AES-256-CTR stream, using a content key it allocates with
-// /api/admin/content-key?create=1), uploads each part here, then calls finish
+// POST /api/admin/content-key?create=1), uploads each part here, then calls finish
 // to record the ordered part list on the package's Release. The server never
 // re-encrypts a part: it just stores the bytes as a release asset.
 

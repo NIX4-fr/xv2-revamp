@@ -155,6 +155,19 @@ func normalizeKey(k string) string {
 
 func contentKeyID(pkg, version string) string { return pkg + "@" + version }
 
+func ensureContentKey(sec *Secrets, pkg, version string) (ContentKey, bool) {
+	if sec.ContentKeys == nil {
+		sec.ContentKeys = map[string]ContentKey{}
+	}
+	id := contentKeyID(pkg, version)
+	if c, ok := sec.ContentKeys[id]; ok {
+		return c, false
+	}
+	c, _ := newEncryption()
+	sec.ContentKeys[id] = c
+	return c, true
+}
+
 // encryptingReader wraps the upload stream with AES-256-CTR (same length as the input).
 func newEncryption() (ContentKey, cipher.Stream) {
 	key := make([]byte, 32)
@@ -420,14 +433,40 @@ func (a *App) handleKeysEdit(w http.ResponseWriter, r *http.Request, s *Session)
 	writeJSON(w, 200, map[string]any{"ok": true})
 }
 
-// POST /api/admin/content-key {package, version} — an admin/owner can get the content key
-// for their own locked package, so they can install and test it without an access key.
+// POST /api/admin/content-key {package, version} — an admin can get an existing
+// content key, or add ?create=1 to create one for a locked package release.
 func (a *App) handleAdminContentKey(w http.ResponseWriter, r *http.Request, s *Session) {
 	var in struct {
 		Package string `json:"package"`
 		Version string `json:"version"`
 	}
-	json.NewDecoder(io.LimitReader(r.Body, 8192)).Decode(&in)
+	if err := json.NewDecoder(io.LimitReader(r.Body, 8192)).Decode(&in); err != nil {
+		fail(w, 400, "BAD_REQUEST", "")
+		return
+	}
+	in.Package = strings.TrimSpace(in.Package)
+	in.Version = strings.TrimSpace(in.Version)
+	if in.Package == "" || in.Version == "" {
+		fail(w, 400, "BAD_REQUEST", "package and version required")
+		return
+	}
+	if r.URL.Query().Get("create") == "1" {
+		var c ContentKey
+		_, err := a.secrets.Update("Create content key for "+in.Package+" v"+in.Version, func(sec *Secrets) error {
+			var created bool
+			c, created = ensureContentKey(sec, in.Package, in.Version)
+			if !created {
+				return errors.New("NOCHANGE")
+			}
+			return nil
+		})
+		if err != nil && err.Error() != "NOCHANGE" {
+			fail(w, 502, "GITHUB_ERROR", err.Error())
+			return
+		}
+		writeJSON(w, 200, map[string]any{"ok": true, "contentKey": c.Key, "iv": c.IV})
+		return
+	}
 	sec, err := a.secrets.Read()
 	if err != nil {
 		fail(w, 502, "GITHUB_ERROR", err.Error())
