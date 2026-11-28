@@ -129,6 +129,12 @@ type Package struct {
 	Icon        string   `json:"icon,omitempty"`
 	Banner      string   `json:"banner,omitempty"` // background image shown when this entry is selected
 	Accent      string   `json:"accent,omitempty"`
+	IconShape   string   `json:"iconShape,omitempty"` // circle | rounded | square | hexagon | diamond
+	Store       bool     `json:"store,omitempty"`     // shown in the Mod Store instead of the sidebar
+	Category    string   `json:"category,omitempty"`
+	Video       string   `json:"video,omitempty"`
+	Gallery     []string `json:"gallery,omitempty"`
+	Author      string   `json:"author,omitempty"`
 	ComingSoon  bool     `json:"comingSoon,omitempty"` // shows "Coming soon" + a countdown, hides the download
 	ReleaseAt   string   `json:"releaseAt,omitempty"`  // RFC3339 (UTC) release date for the countdown // theme colour (#rrggbb)
 	Enabled     bool     `json:"enabled"`
@@ -170,6 +176,34 @@ type VanillaTheme struct {
 	Icon        string `json:"icon,omitempty"`
 	Banner      string `json:"banner,omitempty"`
 	Accent      string `json:"accent,omitempty"`
+	IconShape   string `json:"iconShape,omitempty"`
+}
+
+type StoreTheme struct {
+	Title      string `json:"title,omitempty"`
+	Background string `json:"background,omitempty"`
+	Accent     string `json:"accent,omitempty"`
+}
+
+type Supporter struct {
+	ID        string            `json:"id"`
+	Name      string            `json:"name"`
+	Avatar    string            `json:"avatar,omitempty"`
+	Tier      string            `json:"tier,omitempty"`
+	CharName  string            `json:"charName,omitempty"`
+	CharRace  string            `json:"charRace,omitempty"`
+	Preset    string            `json:"preset,omitempty"`
+	CharImage string            `json:"charImage,omitempty"`
+	Note      string            `json:"note,omitempty"`
+	Socials   map[string]string `json:"socials,omitempty"`
+}
+
+type SupportLink struct {
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	URL         string `json:"url"`
+	Image       string `json:"image,omitempty"`
+	Description string `json:"description,omitempty"`
 }
 
 // The launcher itself, published from the admin panel. Players' launchers update to it.
@@ -194,6 +228,9 @@ type Config struct {
 	PresenceImage   string           `json:"presenceImage"`
 	Links           Links            `json:"links"`
 	Vanilla         *VanillaTheme    `json:"vanilla,omitempty"`
+	Store           *StoreTheme      `json:"store,omitempty"`
+	Supporters      []Supporter      `json:"supporters,omitempty"`
+	SupportLinks    []SupportLink    `json:"supportLinks,omitempty"`
 	Launcher        *LauncherRelease `json:"launcher,omitempty"`
 	Packages        []Package        `json:"packages"`
 	News            []News           `json:"news"`
@@ -555,6 +592,7 @@ type App struct {
 	secrets *SecretStore
 	limit   *limiter
 	hc      *http.Client
+	social  *Social
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
@@ -796,8 +834,10 @@ func (a *App) handleImage(w http.ResponseWriter, r *http.Request, s *Session) {
 	writeJSON(w, 200, map[string]any{"ok": true, "url": a.gh.rawURL(commit, p)})
 }
 
+var reAsset = regexp.MustCompile(`^asset:[a-z_]{1,24}$`)
+
 func validURL(u string) bool {
-	if u == "" {
+	if u == "" || reAsset.MatchString(u) {
 		return true
 	}
 	p, err := url.Parse(u)
@@ -1079,23 +1119,29 @@ var reSlug = regexp.MustCompile(`[^a-z0-9]+`)
 // POST /api/admin/package/save — create (no id) or edit a package.
 func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Session) {
 	var in struct {
-		ID          string `json:"id"`
-		Type        string `json:"type"`
-		Name        string `json:"name"`
-		Label       string `json:"label"`
-		Description string `json:"description"`
-		Exe         string `json:"exe"`
-		Locked      *bool  `json:"locked"`
-		Icon        string `json:"icon"`
-		Banner      string `json:"banner"`
-		Accent      string `json:"accent"`
-		ComingSoon  *bool  `json:"comingSoon"`
-		ReleaseAt   string `json:"releaseAt"`
-		Enabled     *bool  `json:"enabled"`
-		InstallRoot string `json:"installRoot"`
-		InstallPath string `json:"installPath"`
-		Extract     *bool  `json:"extract"`
-		Playable    *bool  `json:"playable"`
+		ID          string   `json:"id"`
+		Type        string   `json:"type"`
+		Name        string   `json:"name"`
+		Label       string   `json:"label"`
+		Description string   `json:"description"`
+		Exe         string   `json:"exe"`
+		Locked      *bool    `json:"locked"`
+		Icon        string   `json:"icon"`
+		Banner      string   `json:"banner"`
+		Accent      string   `json:"accent"`
+		ComingSoon  *bool    `json:"comingSoon"`
+		ReleaseAt   string   `json:"releaseAt"`
+		IconShape   string   `json:"iconShape"`
+		Store       *bool    `json:"store"`
+		Category    string   `json:"category"`
+		Video       string   `json:"video"`
+		Gallery     []string `json:"gallery"`
+		Author      string   `json:"author"`
+		Enabled     *bool    `json:"enabled"`
+		InstallRoot string   `json:"installRoot"`
+		InstallPath string   `json:"installPath"`
+		Extract     *bool    `json:"extract"`
+		Playable    *bool    `json:"playable"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&in); err != nil {
 		fail(w, 400, "BAD_REQUEST", err.Error())
@@ -1142,6 +1188,16 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		fail(w, 400, "BAD_COLOR", in.Accent)
 		return
 	}
+	if !validURL(strings.TrimSpace(in.Video)) {
+		fail(w, 400, "BAD_URL", in.Video)
+		return
+	}
+	gallery := []string{}
+	for _, g := range in.Gallery {
+		if g = strings.TrimSpace(g); g != "" && validURL(g) && len(gallery) < 12 {
+			gallery = append(gallery, g)
+		}
+	}
 	releaseAt := strings.TrimSpace(in.ReleaseAt)
 	if releaseAt != "" {
 		t, err := time.Parse(time.RFC3339, releaseAt)
@@ -1184,6 +1240,11 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 			p.ComingSoon = *in.ComingSoon
 		}
 		p.ReleaseAt = releaseAt
+		p.IconShape = cleanShape(in.IconShape)
+		if in.Store != nil {
+			p.Store = *in.Store
+		}
+		p.Category, p.Video, p.Gallery, p.Author = clip(in.Category, 24), strings.TrimSpace(in.Video), gallery, clip(in.Author, 48)
 		p.InstallRoot, p.InstallPath = in.InstallRoot, ip
 		if in.Enabled != nil {
 			p.Enabled = *in.Enabled
@@ -1349,6 +1410,7 @@ func main() {
 	gh := &GH{env: env, api: &http.Client{Timeout: 45 * time.Second}, upload: &http.Client{}}
 	app := &App{env: env, gh: gh, store: &Store{gh: gh, env: env}, secrets: &SecretStore{gh: gh, key: env.SecretsKey},
 		limit: &limiter{fail: map[string][]time.Time{}}, hc: &http.Client{Timeout: 20 * time.Second}}
+	app.social = newSocial(app)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", app.handleIndex)
@@ -1372,6 +1434,17 @@ func main() {
 	mux.HandleFunc("/api/admin/keys/edit", app.requireAdmin(app.handleKeysEdit))
 	mux.HandleFunc("/api/keys/content", app.handleKeyContent)
 	mux.HandleFunc("/api/admin/vanilla", app.requireAdmin(app.handleVanilla))
+	mux.HandleFunc("/api/admin/store", app.requireAdmin(app.handleStoreTheme))
+	mux.HandleFunc("/api/admin/supporters", app.requireAdmin(app.handleSupporters))
+	mux.HandleFunc("/api/auth/steam", app.handleSteamVerify)
+	mux.HandleFunc("/api/social/sync", app.requireUser(app.handleSocialSync))
+	mux.HandleFunc("/api/social/friend", app.requireUser(app.handleSocialFriend))
+	mux.HandleFunc("/api/social/invite", app.requireUser(app.handleSocialInvite))
+	mux.HandleFunc("/api/social/manifest/put", app.requireUser(app.handleManifestPut))
+	mux.HandleFunc("/api/social/manifest/get", app.requireUser(app.handleManifestGet))
+	mux.HandleFunc("/api/social/transfer/request", app.requireUser(app.handleTransferRequest))
+	mux.HandleFunc("/api/social/transfer/recv", app.requireUser(app.handleTransferRecv))
+	mux.HandleFunc("/api/social/transfer/send", app.requireUser(app.handleTransferSend))
 	mux.HandleFunc("/api/admin/launcher", app.requireAdmin(app.handleLauncherPublish))
 	mux.HandleFunc("/download", app.handleDownload)
 

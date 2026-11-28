@@ -46,6 +46,7 @@ func (a *App) handleVanilla(w http.ResponseWriter, r *http.Request, s *Session) 
 		return
 	}
 	in.Accent = acc
+	in.IconShape = cleanShape(in.IconShape)
 	c, err := a.store.Update("Update original game theme ("+s.Name+")", func(c *Config) error {
 		if in == (VanillaTheme{}) {
 			c.Vanilla = nil
@@ -152,4 +153,116 @@ func (a *App) handleDownload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("https://github.com/%s/releases/latest", a.env.Repo), http.StatusFound)
+}
+
+var iconShapes = map[string]bool{"circle": true, "rounded": true, "square": true, "hexagon": true, "diamond": true, "shield": true}
+
+func cleanShape(s string) string {
+	if iconShapes[s] && s != "circle" {
+		return s
+	}
+	return ""
+}
+
+// POST /api/admin/store {title, background, accent} — look of the Mod Store tab.
+func (a *App) handleStoreTheme(w http.ResponseWriter, r *http.Request, s *Session) {
+	var in StoreTheme
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&in); err != nil {
+		fail(w, 400, "BAD_REQUEST", err.Error())
+		return
+	}
+	in.Title, in.Background = clip(in.Title, 48), strings.TrimSpace(in.Background)
+	if !validURL(in.Background) {
+		fail(w, 400, "BAD_URL", in.Background)
+		return
+	}
+	acc, ok := cleanColor(in.Accent)
+	if !ok {
+		fail(w, 400, "BAD_COLOR", in.Accent)
+		return
+	}
+	in.Accent = acc
+	c, err := a.store.Update("Update Mod Store look ("+s.Name+")", func(c *Config) error {
+		if in == (StoreTheme{}) {
+			c.Store = nil
+		} else {
+			v := in
+			c.Store = &v
+		}
+		return nil
+	})
+	if err != nil {
+		fail(w, 502, "GITHUB_ERROR", err.Error())
+		return
+	}
+	writeJSON(w, 200, map[string]any{"ok": true, "config": c})
+}
+
+var socialKeys = map[string]bool{"discord": true, "youtube": true, "twitter": true, "tiktok": true, "instagram": true, "twitch": true, "kick": true, "website": true}
+
+// POST /api/admin/supporters {supporters:[...], supportLinks:[...]} — replaces both lists.
+func (a *App) handleSupporters(w http.ResponseWriter, r *http.Request, s *Session) {
+	var in struct {
+		Supporters   []Supporter   `json:"supporters"`
+		SupportLinks []SupportLink `json:"supportLinks"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 2<<20)).Decode(&in); err != nil {
+		fail(w, 400, "BAD_REQUEST", err.Error())
+		return
+	}
+	if len(in.Supporters) > 200 || len(in.SupportLinks) > 12 {
+		fail(w, 400, "BAD_REQUEST", "too many")
+		return
+	}
+	sup := []Supporter{}
+	for _, x := range in.Supporters {
+		x.Name, x.Tier, x.CharName, x.CharRace, x.Preset, x.Note = clip(x.Name, 48), clip(x.Tier, 24), clip(x.CharName, 48), clip(x.CharRace, 32), clip(x.Preset, 64), clip(x.Note, 300)
+		x.Avatar, x.CharImage = strings.TrimSpace(x.Avatar), strings.TrimSpace(x.CharImage)
+		if x.Name == "" {
+			continue
+		}
+		if !validURL(x.Avatar) || !validURL(x.CharImage) {
+			fail(w, 400, "BAD_URL", x.Name)
+			return
+		}
+		soc := map[string]string{}
+		for k, v := range x.Socials {
+			if v = strings.TrimSpace(v); socialKeys[k] && v != "" {
+				if !validURL(v) {
+					fail(w, 400, "BAD_URL", v)
+					return
+				}
+				soc[k] = v
+			}
+		}
+		x.Socials = soc
+		if x.ID == "" {
+			x.ID = randHex(4)
+		}
+		sup = append(sup, x)
+	}
+	links := []SupportLink{}
+	for _, l := range in.SupportLinks {
+		l.Name, l.Description, l.URL, l.Image = clip(l.Name, 48), clip(l.Description, 300), strings.TrimSpace(l.URL), strings.TrimSpace(l.Image)
+		if l.Name == "" {
+			continue
+		}
+		if !validURL(l.URL) || !validURL(l.Image) {
+			fail(w, 400, "BAD_URL", l.Name)
+			return
+		}
+		if l.ID == "" {
+			l.ID = randHex(4)
+		}
+		links = append(links, l)
+	}
+	c, err := a.store.Update("Update supporters ("+s.Name+")", func(c *Config) error {
+		c.Supporters, c.SupportLinks = sup, links
+		return nil
+	})
+	if err != nil {
+		fail(w, 502, "GITHUB_ERROR", err.Error())
+		return
+	}
+	writeJSON(w, 200, map[string]any{"ok": true, "config": c})
 }
