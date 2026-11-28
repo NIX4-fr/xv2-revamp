@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T09:04:17Z",
+  "updatedAt": "2026-11-28T10:37:02Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -54,8 +54,6 @@
       "locked": true,
       "accent": "#2f8bff",
       "iconShape": "rounded",
-      "comingSoon": true,
-      "releaseAt": "2026-11-27T21:15:00Z",
       "enabled": true,
       "installRoot": "game",
       "installPath": "",
