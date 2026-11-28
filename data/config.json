@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T08:20:17Z",
+  "updatedAt": "2026-11-28T09:04:17Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -20,14 +20,14 @@
     "accent": "#6e6e6e"
   },
   "launcher": {
-    "version": "1.3.0",
+    "version": "1.4.0",
     "date": "2026-11-28",
-    "notes": "• الأصدقاء: أضف أخوياك بديسكورد أو ستيم، وادعهم للعب، وافحص المودات (أخضر/أصفر/أحمر) وادمجها\n• متجر المودات\n• سيف منفصل للمودات (نسخ واستيراد)\n• حالة ديسكورد: تلقائي أو مخصص\n• أبرز الداعمين\n• شكل الأيقونة + ثيم كامل لكل تطبيق\n\n• Friends: add via Discord/Steam, invites, mod check & merge\n• Mod Store\n• Separate save for mods (copy/import)\n• Discord status: automatic or custom\n• Top supporters\n• Icon shapes + full theme per entry",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.3.0/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.3.0",
+    "notes": "• الأصدقاء: أضف بديسكورد أو ستيم، ادعُ للعب، فحص توافق المودات (أخضر/أصفر/أحمر) ودمجها\n• إرسال الداتا لصديق (حتى 15 جيجا)\n• الحظر من لوحة الأدمن (قفل وصول، ما يحذف أي ملف)\n• فحص ودمج أسرع\n\n• Friends: add via Discord/Steam, invites, mod compatibility check & merge\n• Send your data to a friend (up to 15 GB)\n• Ban from the admin panel (access lock, never deletes files)\n• Faster mod check & merge",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.0/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.0",
     "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 8824320,
-    "sha256": "a3bed824e99c7d0bb98c31215c2f030d470ab50936ac5fd4b345ddd14f391e36"
+    "size": 8893952,
+    "sha256": "581bcd40623e2cfa01cb255cda8aac9e3d60564c0b2f7f5eacda1f979284d779"
   },
   "packages": [
     {
