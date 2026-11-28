@@ -798,9 +798,16 @@ func (a *App) handleMe(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	admin, owner := a.isAdmin(s.ID)
-	writeJSON(w, 200, map[string]any{"ok": true, "user": map[string]any{
-		"id": s.ID, "name": s.Name, "username": s.Username, "avatar": s.Avatar, "admin": admin, "owner": owner, "exp": s.Exp,
-	}, "owners": a.ownerIDs()})
+	a.social.mu.Lock()
+	a.social.ensureLoaded()
+	ban := a.social.disk.Banned[sessKey(s)]
+	a.social.mu.Unlock()
+	user := map[string]any{"id": s.ID, "name": s.Name, "username": s.Username, "avatar": s.Avatar, "admin": admin && ban == nil, "owner": owner, "exp": s.Exp}
+	if ban != nil {
+		user["banned"] = true
+		user["banReason"] = ban.Reason
+	}
+	writeJSON(w, 200, map[string]any{"ok": true, "user": user, "owners": a.ownerIDs()})
 }
 
 // ---- admin
@@ -1436,6 +1443,7 @@ func main() {
 	mux.HandleFunc("/api/admin/vanilla", app.requireAdmin(app.handleVanilla))
 	mux.HandleFunc("/api/admin/store", app.requireAdmin(app.handleStoreTheme))
 	mux.HandleFunc("/api/admin/supporters", app.requireAdmin(app.handleSupporters))
+	mux.HandleFunc("/api/admin/ban", app.requireAdmin(app.handleBan))
 	mux.HandleFunc("/api/auth/steam", app.handleSteamVerify)
 	mux.HandleFunc("/api/social/sync", app.requireUser(app.handleSocialSync))
 	mux.HandleFunc("/api/social/friend", app.requireUser(app.handleSocialFriend))

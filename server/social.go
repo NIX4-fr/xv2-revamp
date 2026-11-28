@@ -36,6 +36,13 @@ type socialDisk struct {
 	Users    map[string]*SocialUser `json:"users"`
 	Friends  map[string][]string    `json:"friends"`
 	Requests map[string][]string    `json:"requests"` // to -> from
+	Banned   map[string]*BanEntry   `json:"banned,omitempty"`
+}
+
+type BanEntry struct {
+	Reason string `json:"reason,omitempty"`
+	By     string `json:"by,omitempty"`
+	At     int64  `json:"at"`
 }
 
 type UserPresence struct {
@@ -55,6 +62,9 @@ type Invite struct {
 	Entry     string `json:"entry"`
 	EntryName string `json:"entryName"`
 	Mode      string `json:"mode"`
+	Kind      string `json:"kind,omitempty"` // "" = play together | "data" = the sender offers their mod files
+	Size      int64  `json:"size,omitempty"`
+	Files     int    `json:"files,omitempty"`
 	Status    string `json:"status"` // pending | accepted | declined | cancelled
 	Created   int64  `json:"created"`
 	Updated   int64  `json:"updated"`
@@ -94,7 +104,7 @@ type Social struct {
 func newSocial(a *App) *Social {
 	s := &Social{a: a, presence: map[string]*UserPresence{}, invites: map[string]*Invite{}, manifests: map[string]manifestBlob{},
 		wantMan: map[string]time.Time{}, transfers: map[string]*Transfer{}}
-	s.disk = socialDisk{Users: map[string]*SocialUser{}, Friends: map[string][]string{}, Requests: map[string][]string{}}
+	s.disk = socialDisk{Users: map[string]*SocialUser{}, Friends: map[string][]string{}, Requests: map[string][]string{}, Banned: map[string]*BanEntry{}}
 	go s.saver()
 	return s
 }
@@ -135,6 +145,9 @@ func (s *Social) ensureLoaded() error {
 		}
 		if d.Requests == nil {
 			d.Requests = map[string][]string{}
+		}
+		if d.Banned == nil {
+			d.Banned = map[string]*BanEntry{}
 		}
 		s.disk, s.sha = d, sha
 	}
@@ -235,9 +248,14 @@ func (a *App) requireUser(next func(http.ResponseWriter, *http.Request, *Session
 		}
 		a.social.mu.Lock()
 		err = a.social.ensureLoaded()
+		banned := err == nil && a.social.disk.Banned[sessKey(se)] != nil
 		a.social.mu.Unlock()
 		if err != nil {
 			fail(w, 502, "GITHUB_ERROR", err.Error())
+			return
+		}
+		if banned {
+			fail(w, 403, "BANNED", "")
 			return
 		}
 		next(w, r, se, sessKey(se))
@@ -286,7 +304,7 @@ func (a *App) handleSocialSync(w http.ResponseWriter, r *http.Request, se *Sessi
 		}
 	}
 	for k, m := range s.manifests {
-		if now.Sub(m.at) > 45*time.Minute {
+		if now.Sub(m.at) > 6*time.Hour {
 			delete(s.manifests, k)
 		}
 	}
@@ -467,8 +485,14 @@ func (a *App) handleSocialInvite(w http.ResponseWriter, r *http.Request, se *Ses
 		Entry     string `json:"entry"`
 		EntryName string `json:"entryName"`
 		Mode      string `json:"mode"`
+		Kind      string `json:"kind"`
+		Size      int64  `json:"size"`
+		Files     int    `json:"files"`
 	}
 	json.NewDecoder(io.LimitReader(r.Body, 8192)).Decode(&in)
+	if in.Kind != "data" {
+		in.Kind = ""
+	}
 	s := a.social
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -479,12 +503,12 @@ func (a *App) handleSocialInvite(w http.ResponseWriter, r *http.Request, se *Ses
 			return
 		}
 		for _, iv := range s.invites { // one open invite per pair
-			if iv.From == me && iv.To == in.To && iv.Status == "pending" {
+			if iv.From == me && iv.To == in.To && iv.Status == "pending" && iv.Kind == in.Kind {
 				iv.Status, iv.Updated = "cancelled", now
 			}
 		}
 		iv := &Invite{ID: randHex(6), From: me, To: in.To, Entry: clip(in.Entry, 64), EntryName: clip(in.EntryName, 80), Mode: clip(in.Mode, 16),
-			Status: "pending", Created: now, Updated: now}
+			Kind: in.Kind, Size: in.Size, Files: in.Files, Status: "pending", Created: now, Updated: now}
 		s.invites[iv.ID] = iv
 		s.wantMan[in.To] = time.Now() // the friend's launcher uploads its mod list for the check
 		writeJSON(w, 200, map[string]any{"ok": true, "invite": iv})
@@ -544,7 +568,7 @@ func (a *App) handleManifestGet(w http.ResponseWriter, r *http.Request, se *Sess
 		return
 	}
 	m, ok := s.manifests[in.User]
-	if !ok || in.Refresh || time.Since(m.at) > 20*time.Minute {
+	if !ok || (in.Refresh && time.Since(m.at) > 30*time.Second) || time.Since(m.at) > 30*time.Minute {
 		s.wantMan[in.User] = time.Now()
 	}
 	online := s.online(in.User)
@@ -709,4 +733,83 @@ func (a *App) handleSteamVerify(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, 200, map[string]any{"ok": true, "token": a.sign("ses", se), "id": m[1], "name": se.Name, "avatar": se.Avatar})
+}
+
+// POST /api/admin/ban {action: ban|unban|list, key, query, reason}
+// A ban blocks a Discord/Steam user from mods, keys, friends and the team server.
+// It does NOT touch their files — it only denies access, and it can be lifted.
+func (a *App) handleBan(w http.ResponseWriter, r *http.Request, s *Session) {
+	var in struct {
+		Action string `json:"action"`
+		Key    string `json:"key"`
+		Query  string `json:"query"`
+		Reason string `json:"reason"`
+	}
+	json.NewDecoder(io.LimitReader(r.Body, 8192)).Decode(&in)
+	soc := a.social
+	soc.mu.Lock()
+	if err := soc.ensureLoaded(); err != nil {
+		soc.mu.Unlock()
+		fail(w, 502, "GITHUB_ERROR", err.Error())
+		return
+	}
+	defer soc.mu.Unlock()
+	if in.Action == "list" {
+		list := []map[string]any{}
+		for k, b := range soc.disk.Banned {
+			v := soc.userView(k)
+			v["reason"], v["at"], v["by"] = b.Reason, b.At, b.By
+			list = append(list, v)
+		}
+		writeJSON(w, 200, map[string]any{"ok": true, "banned": list})
+		return
+	}
+	target := in.Key
+	if target == "" && in.Query != "" {
+		target = soc.findUser(in.Query)
+	}
+	if target == "" {
+		// allow banning a raw Discord ID that never signed in, so an admin can pre-empt
+		q := strings.TrimSpace(in.Query)
+		if reDiscordID.MatchString(q) {
+			target = "d:" + q
+		} else if reSteam64.MatchString(q) {
+			target = "s:" + q
+		}
+	}
+	if target == "" {
+		fail(w, 404, "USER_NOT_FOUND", in.Query)
+		return
+	}
+	owner := false
+	if strings.HasPrefix(target, "d:") {
+		if _, ow := a.isAdmin(strings.TrimPrefix(target, "d:")); ow {
+			owner = true
+		}
+	}
+	if owner {
+		fail(w, 400, "CANNOT_BAN_OWNER", "")
+		return
+	}
+	switch in.Action {
+	case "ban":
+		soc.disk.Banned[target] = &BanEntry{Reason: clip(in.Reason, 200), By: s.Name, At: time.Now().Unix()}
+		// also drop them from everyone's friends and requests
+		for k := range soc.disk.Friends {
+			soc.disk.Friends[k] = without(soc.disk.Friends[k], target)
+		}
+		delete(soc.disk.Friends, target)
+		for k := range soc.disk.Requests {
+			soc.disk.Requests[k] = without(soc.disk.Requests[k], target)
+		}
+		delete(soc.disk.Requests, target)
+		delete(soc.presence, target)
+	case "unban":
+		delete(soc.disk.Banned, target)
+	default:
+		fail(w, 400, "BAD_REQUEST", in.Action)
+		return
+	}
+	soc.dirty = true
+	writeJSON(w, 200, map[string]any{"ok": true, "user": soc.userView(target)})
 }
