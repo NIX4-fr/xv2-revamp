@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T14:32:36Z",
+  "updatedAt": "2026-11-28T15:36:08Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -59,7 +59,188 @@
       "installPath": "",
       "extract": true,
       "playable": true,
-      "release": null
+      "release": {
+        "version": "6.0.0-beta",
+        "date": "2026-11-28",
+        "notes": "Revamp XV2 6.0.0 Beta (rvp.cpk + EPatches removed).",
+        "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p000",
+        "fileName": "",
+        "size": 4380228166,
+        "sha256": "de348bf13e1534db550b4e2b9e395f593fa8ba1b0b71439e0b7e02839747f3a9",
+        "encrypted": true,
+        "parts": [
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p000",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p001",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p002",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p003",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p004",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p005",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p006",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p007",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p008",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p009",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p010",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p011",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p012",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p013",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p014",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p015",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p016",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p017",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p018",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p019",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p020",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p021",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p022",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p023",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p024",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p025",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p026",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p027",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p028",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p029",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p030",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p031",
+            "size": 134217728
+          },
+          {
+            "name": "",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p032",
+            "size": 85260870
+          }
+        ],
+        "installerSize": 11701760
+      },
+      "installer": "Revamp Xenoverse 2 Installer.exe",
+      "dataFile": "Revamp Xenoverse 2 Installer.installinfo",
+      "needsXv2ins": true,
+      "modVersion": "Revamp XV2 6.0.0 Beta"
     },
     {
       "id": "xv2-patcher",
