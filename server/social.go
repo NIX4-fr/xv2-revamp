@@ -641,7 +641,7 @@ func (a *App) handleTransferRecv(w http.ResponseWriter, r *http.Request, se *Ses
 		w.WriteHeader(200)
 		_, err := io.Copy(w, rd)
 		t.done <- err
-	case <-time.After(5 * time.Minute):
+	case <-time.After(100 * time.Second):
 		fail(w, 504, "FRIEND_OFFLINE", "the friend's launcher didn't send the files")
 	case <-r.Context().Done():
 	}
@@ -672,7 +672,7 @@ func (a *App) handleTransferSend(w http.ResponseWriter, r *http.Request, se *Ses
 			return
 		}
 		writeJSON(w, 200, map[string]any{"ok": true})
-	case <-time.After(2 * time.Minute):
+	case <-time.After(100 * time.Second):
 		a.social.mu.Lock()
 		t.Status = "failed"
 		a.social.mu.Unlock()

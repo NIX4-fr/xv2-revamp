@@ -1444,6 +1444,7 @@ func main() {
 	mux.HandleFunc("/api/admin/store", app.requireAdmin(app.handleStoreTheme))
 	mux.HandleFunc("/api/admin/supporters", app.requireAdmin(app.handleSupporters))
 	mux.HandleFunc("/api/admin/ban", app.requireAdmin(app.handleBan))
+	mux.HandleFunc("/api/admin/content-key", app.requireAdmin(app.handleAdminContentKey))
 	mux.HandleFunc("/api/auth/steam", app.handleSteamVerify)
 	mux.HandleFunc("/api/social/sync", app.requireUser(app.handleSocialSync))
 	mux.HandleFunc("/api/social/friend", app.requireUser(app.handleSocialFriend))

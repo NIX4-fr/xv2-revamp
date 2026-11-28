@@ -419,3 +419,24 @@ func (a *App) handleKeysEdit(w http.ResponseWriter, r *http.Request, s *Session)
 	}
 	writeJSON(w, 200, map[string]any{"ok": true})
 }
+
+// POST /api/admin/content-key {package, version} — an admin/owner can get the content key
+// for their own locked package, so they can install and test it without an access key.
+func (a *App) handleAdminContentKey(w http.ResponseWriter, r *http.Request, s *Session) {
+	var in struct {
+		Package string `json:"package"`
+		Version string `json:"version"`
+	}
+	json.NewDecoder(io.LimitReader(r.Body, 8192)).Decode(&in)
+	sec, err := a.secrets.Read()
+	if err != nil {
+		fail(w, 502, "GITHUB_ERROR", err.Error())
+		return
+	}
+	c, ok := sec.ContentKeys[contentKeyID(in.Package, in.Version)]
+	if !ok {
+		fail(w, 404, "CONTENT_KEY_MISSING", "")
+		return
+	}
+	writeJSON(w, 200, map[string]any{"ok": true, "contentKey": c.Key, "iv": c.IV})
+}
