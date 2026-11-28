@@ -1431,6 +1431,8 @@ func main() {
 	mux.HandleFunc("/api/admin/news", app.requireAdmin(app.handleNewsAdd))
 	mux.HandleFunc("/api/admin/news/delete", app.requireAdmin(app.handleNewsDelete))
 	mux.HandleFunc("/api/admin/release", app.requireAdmin(app.handleRelease))
+	mux.HandleFunc("/api/admin/release-part", app.requireAdmin(app.handleReleasePart))
+	mux.HandleFunc("/api/admin/release-finish", app.requireAdmin(app.handleReleaseFinish))
 	mux.HandleFunc("/api/admin/release/remove", app.requireAdmin(app.handleReleaseRemove))
 	mux.HandleFunc("/api/admin/admins", app.requireAdmin(app.handleAdmins))
 	mux.HandleFunc("/api/admin/package/save", app.requireAdmin(app.handlePackageSave))
