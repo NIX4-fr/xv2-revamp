@@ -100,16 +100,25 @@ func loadEnv() *Env {
 // ---------------------------------------------------------------- config schema
 
 type Release struct {
-	Version   string `json:"version"`
-	Date      string `json:"date"`
-	Notes     string `json:"notes"`
-	URL       string `json:"url"`
-	FileName  string `json:"fileName"`
-	Size      int64  `json:"size"`
-	SHA256    string `json:"sha256"`
-	Website   string `json:"website,omitempty"`
-	External  bool   `json:"external,omitempty"`
-	Encrypted bool   `json:"encrypted,omitempty"`
+	Version       string        `json:"version"`
+	Date          string        `json:"date"`
+	Notes         string        `json:"notes"`
+	URL           string        `json:"url"`
+	FileName      string        `json:"fileName"`
+	Size          int64         `json:"size"`
+	SHA256        string        `json:"sha256"`
+	Website       string        `json:"website,omitempty"`
+	External      bool          `json:"external,omitempty"`
+	Encrypted     bool          `json:"encrypted,omitempty"`
+	Parts         []ReleasePart `json:"parts,omitempty"`
+	InstallerSize int64         `json:"installerSize,omitempty"`
+}
+
+type ReleasePart struct {
+	Name   string `json:"name"`
+	URL    string `json:"url"`
+	Size   int64  `json:"size"`
+	SHA256 string `json:"sha256,omitempty"`
 }
 
 // Package = one entry the admin creates (shown under "Versions" in the launcher).
@@ -120,7 +129,7 @@ type Release struct {
 //	xv2appdata  -> %APPDATA%\Bandai Namco Games\DBXV2 (saves/config)
 type Package struct {
 	ID          string   `json:"id"`
-	Type        string   `json:"type"` // files | patcher | x2m | tool
+	Type        string   `json:"type"` // files | patcher | x2m | tool | revamp
 	Name        string   `json:"name"`
 	Label       string   `json:"label"`
 	Description string   `json:"description,omitempty"`
@@ -143,6 +152,10 @@ type Package struct {
 	Extract     bool     `json:"extract"`
 	Playable    bool     `json:"playable"`
 	Release     *Release `json:"release"`
+	Installer   string   `json:"installer,omitempty"`
+	DataFile    string   `json:"dataFile,omitempty"`
+	NeedsXv2ins bool     `json:"needsXv2ins,omitempty"`
+	ModVersion  string   `json:"modVersion,omitempty"`
 }
 
 type News struct {
@@ -1164,7 +1177,7 @@ func (a *App) handlePackageSave(w http.ResponseWriter, r *http.Request, s *Sessi
 		in.Type = "files"
 	case "patcher":
 		in.InstallRoot, in.InstallPath = "game", ""
-	case "x2m", "tool":
+	case "x2m", "tool", "revamp":
 	default:
 		fail(w, 400, "BAD_TYPE", in.Type)
 		return
