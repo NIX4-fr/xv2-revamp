@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T08:19:47Z",
+  "updatedAt": "2026-11-28T08:20:17Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -51,7 +51,7 @@
       "type": "files",
       "name": "Revamp Xenoverse 2",
       "label": "6.0.0",
-      "locked": false,
+      "locked": true,
       "accent": "#2f8bff",
       "iconShape": "rounded",
       "comingSoon": true,
