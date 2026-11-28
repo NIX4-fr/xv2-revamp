@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-27T19:11:05Z",
+  "updatedAt": "2026-11-28T04:13:43Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -17,14 +17,14 @@
     "accent": "#001f1c"
   },
   "launcher": {
-    "version": "1.2.0",
-    "date": "2026-11-27",
-    "notes": "• قريباً: عد تنازلي لـ Revamp\n• اللعب بالمودات أونلاين وأوفلاين\n• XV2 Patcher 4.8 للتحميل من اللانشر\n\n• Coming soon: Revamp countdown\n• Play with mods online & offline\n• XV2 Patcher 4.8 download",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.2.0/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.2.0",
+    "version": "1.3.0",
+    "date": "2026-11-28",
+    "notes": "• الأصدقاء: أضف أخوياك بديسكورد أو ستيم، وادعهم للعب، وافحص المودات (أخضر/أصفر/أحمر) وادمجها\n• متجر المودات\n• سيف منفصل للمودات (نسخ واستيراد)\n• حالة ديسكورد: تلقائي أو مخصص\n• أبرز الداعمين\n• شكل الأيقونة + ثيم كامل لكل تطبيق\n\n• Friends: add via Discord/Steam, invites, mod check & merge\n• Mod Store\n• Separate save for mods (copy/import)\n• Discord status: automatic or custom\n• Top supporters\n• Icon shapes + full theme per entry",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.3.0/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.3.0",
     "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 8398336,
-    "sha256": "6c6a37bafee33568d891d4aba3ea790d161907218328394b1de9811413a527b3"
+    "size": 8824320,
+    "sha256": "a3bed824e99c7d0bb98c31215c2f030d470ab50936ac5fd4b345ddd14f391e36"
   },
   "packages": [
     {
