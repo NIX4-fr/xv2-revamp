@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-28T16:33:51Z",
+  "updatedAt": "2026-11-28T17:27:01Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -65,8 +65,8 @@
         "notes": "Revamp XV2 6.0.0 Beta (rvp.cpk + EPatches removed).",
         "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p000",
         "fileName": "",
-        "size": 4380228166,
-        "sha256": "de348bf13e1534db550b4e2b9e395f593fa8ba1b0b71439e0b7e02839747f3a9",
+        "size": 4380591390,
+        "sha256": "9d9f7a13c34183b923f8d656a9930788579d4887a9874d2f7e16580e7412a9f5",
         "encrypted": true,
         "parts": [
           {
@@ -232,7 +232,7 @@
           {
             "name": "",
             "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta/revamp-6.0.0-beta.p032",
-            "size": 85260870
+            "size": 85624094
           }
         ],
         "installerSize": 11701760
