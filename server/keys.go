@@ -433,8 +433,8 @@ func (a *App) handleKeysEdit(w http.ResponseWriter, r *http.Request, s *Session)
 	writeJSON(w, 200, map[string]any{"ok": true})
 }
 
-// POST /api/admin/content-key {package, version} — an admin can get an existing
-// content key, or add ?create=1 to create one for a locked package release.
+// POST /api/admin/content-key {package, version} — returns the content key for
+// an admin's package release, creating it on first request if needed.
 func (a *App) handleAdminContentKey(w http.ResponseWriter, r *http.Request, s *Session) {
 	var in struct {
 		Package string `json:"package"`
@@ -450,31 +450,17 @@ func (a *App) handleAdminContentKey(w http.ResponseWriter, r *http.Request, s *S
 		fail(w, 400, "BAD_REQUEST", "package and version required")
 		return
 	}
-	if r.URL.Query().Get("create") == "1" {
-		var c ContentKey
-		_, err := a.secrets.Update("Create content key for "+in.Package+" v"+in.Version, func(sec *Secrets) error {
-			var created bool
-			c, created = ensureContentKey(sec, in.Package, in.Version)
-			if !created {
-				return errors.New("NOCHANGE")
-			}
-			return nil
-		})
-		if err != nil && err.Error() != "NOCHANGE" {
-			fail(w, 502, "GITHUB_ERROR", err.Error())
-			return
+	var c ContentKey
+	_, err := a.secrets.Update("Get content key for "+in.Package+" v"+in.Version, func(sec *Secrets) error {
+		var created bool
+		c, created = ensureContentKey(sec, in.Package, in.Version)
+		if !created {
+			return errors.New("NOCHANGE")
 		}
-		writeJSON(w, 200, map[string]any{"ok": true, "contentKey": c.Key, "iv": c.IV})
-		return
-	}
-	sec, err := a.secrets.Read()
-	if err != nil {
+		return nil
+	})
+	if err != nil && err.Error() != "NOCHANGE" {
 		fail(w, 502, "GITHUB_ERROR", err.Error())
-		return
-	}
-	c, ok := sec.ContentKeys[contentKeyID(in.Package, in.Version)]
-	if !ok {
-		fail(w, 404, "CONTENT_KEY_MISSING", "")
 		return
 	}
 	writeJSON(w, 200, map[string]any{"ok": true, "contentKey": c.Key, "iv": c.IV})
