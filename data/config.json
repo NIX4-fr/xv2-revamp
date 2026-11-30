@@ -1,34 +1,31 @@
 {
-  "schema": 1,
-  "updatedAt": "2026-11-30T08:58:27Z",
-  "server": "https://xv2-revamp-keys.onrender.com",
+  "admins": [
+    {
+      "id": "1440707597945667695",
+      "name": "عزوز خرا",
+      "addedBy": "NIX4",
+      "date": "2026-11-27"
+    }
+  ],
   "background": "",
   "discordClientId": "1575916672081076437",
-  "presenceImage": "",
+  "launcher": {
+    "version": "1.4.4",
+    "date": "2026-11-30",
+    "notes": "Fix missing base shaders during installation on clean Xenoverse 2 1.27; preserve existing shader modifications. Support a persistent separate Revamp game folder and encrypted download cache on another drive. Includes Revamp 6.0.0 Beta integrated installer.",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.4-855c111b/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.4-855c111b",
+    "fileName": "Xenoverse-2-Revamp-Launcher.exe",
+    "size": 22443008,
+    "sha256": "b5f93c6b48495ffbe1891ab381a44ecbe9f7cfb597fedfdd4b2fdfc9ef30a0b2"
+  },
   "links": {
     "discord": "",
     "youtube": "",
     "twitter": "",
     "website": ""
   },
-  "vanilla": {
-    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
-    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
-    "accent": "#001f1c"
-  },
-  "store": {
-    "accent": "#6e6e6e"
-  },
-  "launcher": {
-    "version": "1.4.3",
-    "date": "2026-11-30",
-    "notes": "Revamp 6.0.0 Beta integration for Xenoverse 2 1.27.00 and Patcher 4.8. Resumable verified downloads, bounded retries, SHA-256 checks, in-memory integrated installer and a separate Revamp game copy. Administrator-issued access keys with independent encryption for every publication. Friends, supporters and persistent theme colors. Official server migration. ettcr added to Voice Actors and Partners credits. Existing five-row character selection preserved.",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.3-95c7e5f8/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.3-95c7e5f8",
-    "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 22413312,
-    "sha256": "74cd601c2e8681e8e55bf03e06b18a728d06d48bca358bac1d6d585871f4d5dd"
-  },
+  "news": [],
   "packages": [
     {
       "id": "dragon-ball-xenoverse-2-mods",
@@ -145,7 +142,7 @@
       "release": {
         "version": "4.8",
         "date": "2026-11-27",
-        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline & online).",
+        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline \u0026 online).",
         "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-xv2-patcher-v4.8/XV2.Patcher.4.8.zip",
         "fileName": "XV2 Patcher 4.8.zip",
         "size": 790070,
@@ -153,13 +150,16 @@
       }
     }
   ],
-  "news": [],
-  "admins": [
-    {
-      "id": "1440707597945667695",
-      "name": "عزوز خرا",
-      "addedBy": "NIX4",
-      "date": "2026-11-27"
-    }
-  ]
+  "presenceImage": "",
+  "schema": 1,
+  "server": "https://xv2-revamp-keys.onrender.com",
+  "store": {
+    "accent": "#6e6e6e"
+  },
+  "updatedAt": "2026-11-30T11:18:26Z",
+  "vanilla": {
+    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
+    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
+    "accent": "#001f1c"
+  }
 }
