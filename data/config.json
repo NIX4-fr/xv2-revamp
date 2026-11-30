@@ -51,7 +51,7 @@
       "locked": true,
       "accent": "#2f8bff",
       "iconShape": "rounded",
-      "comingSoon": true,
+      "comingSoon": false,
       "releaseAt": "2026-11-30T08:59:00Z",
       "enabled": true,
       "installRoot": "game",
@@ -142,7 +142,7 @@
       "release": {
         "version": "4.8",
         "date": "2026-11-27",
-        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline \u0026 online).",
+        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline & online).",
         "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-xv2-patcher-v4.8/XV2.Patcher.4.8.zip",
         "fileName": "XV2 Patcher 4.8.zip",
         "size": 790070,
@@ -156,7 +156,7 @@
   "store": {
     "accent": "#6e6e6e"
   },
-  "updatedAt": "2026-11-30T11:18:26Z",
+  "updatedAt": "2026-11-30T11:31:42.0155212Z",
   "vanilla": {
     "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
     "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
