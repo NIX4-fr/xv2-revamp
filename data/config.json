@@ -10,14 +10,14 @@
   "background": "",
   "discordClientId": "1575916672081076437",
   "launcher": {
-    "version": "1.4.8",
+    "version": "1.4.9",
     "date": "2026-11-30",
-    "notes": "Fix Revamp launching the base game: never fall back to Steam when the separate copy is missing, and route every Revamp entry point to that copy. Enable required loose-file and character/stage patcher settings only in the Revamp copy. Preserve the active patcher DLL instead of restoring an old backup; validate Patcher 4.8 and restore a known valid backup safely. Set direct-launch Steam app ID when missing, preserve other settings, and log the selected game root.",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.8-cda0e423/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.8-cda0e423",
+    "notes": "Launch the separate Revamp executable directly with its exact bin working directory and explicit per-child Steam app/game context. Preserve the compatibility/UAC option through a dedicated child mode. Verify the running DBXV2 executable path before reporting success; report expected and actual paths if the base Steam game starts instead. Regression tested real Windows child execution and path inspection with an isolated fixture.",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.9-96a8de9a/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.9-96a8de9a",
     "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 22794240,
-    "sha256": "0155a2df3b5405509ecadcb7b9d8b92a06af7caf97477e933352d14dd3563151"
+    "size": 22807552,
+    "sha256": "f362b771a452fa70825afe21a5731494c31b1c1f3f7bf8af3340d84fc243fe4b"
   },
   "links": {
     "discord": "",
@@ -156,7 +156,7 @@
   "store": {
     "accent": "#6e6e6e"
   },
-  "updatedAt": "2026-11-30T15:56:59Z",
+  "updatedAt": "2026-11-30T16:17:16Z",
   "vanilla": {
     "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
     "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
