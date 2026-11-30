@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-30T05:04:14Z",
+  "updatedAt": "2026-11-30T05:07:27Z",
   "server": "https://xv2-revamp-server.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -63,7 +63,7 @@
         "version": "6.0.0-beta",
         "date": "2026-11-30",
         "notes": "Revamp 6.0.0 Beta for Xenoverse 2 1.27.00 and Patcher 4.8. Encrypted archive installed through Launcher 1.4.3. Administrator access key required.",
-        "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.001.enc",
+        "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.001.enc",
         "fileName": "Revamp-6.0.0-Beta.encrypted",
         "size": 4376614677,
         "sha256": "5618934c7e3338e022a45be056123860e465c4820d37d1e9c59ee9953adeb671",
@@ -71,55 +71,55 @@
         "parts": [
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.001.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.001.enc",
             "size": 536870912,
             "sha256": "b1115a5d54a22778a6b99ca462516800f282ea2f89b8d5781909a0051cf11793"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.002.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.002.enc",
             "size": 536870912,
             "sha256": "7c80e39dc0adb59663d1894f57f1194dc72213e0d5166c25857ef5a1b0f7804a"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.003.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.003.enc",
             "size": 536870912,
             "sha256": "286eb48086bdabbdf900a364035057869f5eddb9fb0385f03b9b3d339288d5c0"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.004.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.004.enc",
             "size": 536870912,
             "sha256": "8d2e64735f58d635a19f5ad3d600ff7ac92caa2967fbe046282e97948148bdee"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.005.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.005.enc",
             "size": 536870912,
             "sha256": "f29fb69f1b3e80d795465c9698d9ce0b5e75b6050d7ed1c5426b67d4b8a18097"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.006.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.006.enc",
             "size": 536870912,
             "sha256": "5a4dfe0bf8ef86090f2da010b1bbf00bb78a1e4d83f1edae5d86ce4e30bb2333"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.007.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.007.enc",
             "size": 536870912,
             "sha256": "e29ef3bdd659c4684ced56a759b135a38685ea3fd9ef75d0b9d95b38ad04ed0a"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.008.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.008.enc",
             "size": 536870912,
             "sha256": "528950b6ded99175643bde8078091b7a22305816774afbcb78b72035f1b2d20d"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/untagged-a3acacc09655d6c4246c/Revamp-6.0.0-Beta.009.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.009.enc",
             "size": 81647381,
             "sha256": "ce3023608838f8b80e9c18183f570128354bb3f76afc3a45b6e7fcdf2d3a8d4e"
           }
