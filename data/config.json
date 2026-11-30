@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-30T17:58:23Z",
+  "updatedAt": "2026-11-30T18:00:31Z",
   "server": "https://xv2-revamp-keys.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -153,5 +153,12 @@
     }
   ],
   "news": [],
-  "admins": []
+  "admins": [
+    {
+      "id": "1440707597945667695",
+      "name": "عزوز ال زق",
+      "addedBy": "NIX4",
+      "date": "2026-11-30"
+    }
+  ]
 }
