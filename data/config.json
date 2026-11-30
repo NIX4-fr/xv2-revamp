@@ -1,14 +1,24 @@
 {
-  "admins": [
-    {
-      "id": "1440707597945667695",
-      "name": "عزوز خرا",
-      "addedBy": "NIX4",
-      "date": "2026-11-27"
-    }
-  ],
+  "schema": 1,
+  "updatedAt": "2026-11-30T06:05:27Z",
+  "server": "https://xv2-revamp-keys.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
+  "presenceImage": "",
+  "links": {
+    "discord": "",
+    "youtube": "",
+    "twitter": "",
+    "website": ""
+  },
+  "vanilla": {
+    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
+    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
+    "accent": "#001f1c"
+  },
+  "store": {
+    "accent": "#6e6e6e"
+  },
   "launcher": {
     "version": "1.4.3",
     "date": "2026-11-30",
@@ -19,13 +29,6 @@
     "size": 22412800,
     "sha256": "aec2ea43da3cece600180da4fe3bfca3d41136d9728c5e6c5560fc01bd6ca52c"
   },
-  "links": {
-    "discord": "",
-    "youtube": "",
-    "twitter": "",
-    "website": ""
-  },
-  "news": [],
   "packages": [
     {
       "id": "dragon-ball-xenoverse-2-mods",
@@ -51,16 +54,17 @@
       "locked": true,
       "accent": "#2f8bff",
       "iconShape": "rounded",
+      "comingSoon": true,
       "enabled": true,
       "installRoot": "game",
       "installPath": "",
       "extract": true,
       "playable": true,
       "release": {
-        "version": "6.0.0-beta",
+        "version": "6.0.0-beta-rd39addb3ad4cd81c6031c681",
         "date": "2026-11-30",
         "notes": "Revamp 6.0.0 Beta for Xenoverse 2 1.27.00 and Patcher 4.8. Encrypted archive installed through Launcher 1.4.3. Administrator access key required.",
-        "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.001.enc",
+        "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.001.enc",
         "fileName": "Revamp-6.0.0-Beta.encrypted",
         "size": 4376614677,
         "sha256": "5618934c7e3338e022a45be056123860e465c4820d37d1e9c59ee9953adeb671",
@@ -68,64 +72,63 @@
         "parts": [
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.001.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.001.enc",
             "size": 536870912,
-            "sha256": "b1115a5d54a22778a6b99ca462516800f282ea2f89b8d5781909a0051cf11793"
+            "sha256": "545ddf99b60f1b9d850175dd39e1b821e84b95e2a9d79550714dd2a1f24486da"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.002.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.002.enc",
             "size": 536870912,
-            "sha256": "7c80e39dc0adb59663d1894f57f1194dc72213e0d5166c25857ef5a1b0f7804a"
+            "sha256": "c8ffb3847ac94458092635c0ada97a411a4187d3c31c182c7531bc30a670094c"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.003.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.003.enc",
             "size": 536870912,
-            "sha256": "286eb48086bdabbdf900a364035057869f5eddb9fb0385f03b9b3d339288d5c0"
+            "sha256": "916cdb6191207cbd480cffe02b5ade3be5ac8c4c65d1a99f0dedb3c7419d7bd5"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.004.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.004.enc",
             "size": 536870912,
-            "sha256": "8d2e64735f58d635a19f5ad3d600ff7ac92caa2967fbe046282e97948148bdee"
+            "sha256": "a05af5d1f2c7f5850efc8c4c8c71a409dfb8e7e994e3d7eb15bedd7597b55da2"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.005.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.005.enc",
             "size": 536870912,
-            "sha256": "f29fb69f1b3e80d795465c9698d9ce0b5e75b6050d7ed1c5426b67d4b8a18097"
+            "sha256": "92f6ff8da3c960963e3c016f63fd4adecfb5acf1e2da07003780f4f60612ec3a"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.006.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.006.enc",
             "size": 536870912,
-            "sha256": "5a4dfe0bf8ef86090f2da010b1bbf00bb78a1e4d83f1edae5d86ce4e30bb2333"
+            "sha256": "3dcdf008dbbe6bdc3e98c4acd17eeaee5ebe3de65c52cf5a2ce19fc31ebe061d"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.007.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.007.enc",
             "size": 536870912,
-            "sha256": "e29ef3bdd659c4684ced56a759b135a38685ea3fd9ef75d0b9d95b38ad04ed0a"
+            "sha256": "5d7e38b7d642733833b820cf54a8783db26cf350249fa7c09030589d7d292d8b"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.008.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.008.enc",
             "size": 536870912,
-            "sha256": "528950b6ded99175643bde8078091b7a22305816774afbcb78b72035f1b2d20d"
+            "sha256": "0f2b9bba3e4761f3fcad0554b40ca647ae4ffac201a4e0d887c6c37c6c09748c"
           },
           {
             "name": "",
-            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-da042bec/Revamp-6.0.0-Beta.009.enc",
+            "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-revamp-v6.0.0-beta-1a235645/Revamp-6.0.0-Beta.009.enc",
             "size": 81647381,
-            "sha256": "ce3023608838f8b80e9c18183f570128354bb3f76afc3a45b6e7fcdf2d3a8d4e"
+            "sha256": "c412693a025799b79f2b303174ea9fb24aa6adb76c8dc230c77af8205494d37d"
           }
         ]
       },
       "installer": "Revamp Xenoverse 2 Installer.exe",
       "dataFile": "Revamp Xenoverse 2 Installer.installinfo",
-      "modVersion": "6.0.0 Beta",
-      "comingSoon": true
+      "modVersion": "6.0.0 Beta"
     },
     {
       "id": "xv2-patcher",
@@ -141,7 +144,7 @@
       "release": {
         "version": "4.8",
         "date": "2026-11-27",
-        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline \u0026 online).",
+        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline & online).",
         "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-xv2-patcher-v4.8/XV2.Patcher.4.8.zip",
         "fileName": "XV2 Patcher 4.8.zip",
         "size": 790070,
@@ -149,16 +152,13 @@
       }
     }
   ],
-  "presenceImage": "",
-  "schema": 1,
-  "server": "https://xv2-revamp-keys.onrender.com",
-  "store": {
-    "accent": "#6e6e6e"
-  },
-  "updatedAt": "2026-11-30T05:36:55Z",
-  "vanilla": {
-    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
-    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
-    "accent": "#001f1c"
-  }
+  "news": [],
+  "admins": [
+    {
+      "id": "1440707597945667695",
+      "name": "عزوز خرا",
+      "addedBy": "NIX4",
+      "date": "2026-11-27"
+    }
+  ]
 }
