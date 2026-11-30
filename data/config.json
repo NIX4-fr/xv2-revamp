@@ -1,34 +1,31 @@
 {
-  "schema": 1,
-  "updatedAt": "2026-11-30T06:05:27Z",
-  "server": "https://xv2-revamp-keys.onrender.com",
+  "admins": [
+    {
+      "id": "1440707597945667695",
+      "name": "عزوز خرا",
+      "addedBy": "NIX4",
+      "date": "2026-11-27"
+    }
+  ],
   "background": "",
   "discordClientId": "1575916672081076437",
-  "presenceImage": "",
+  "launcher": {
+    "version": "1.4.3",
+    "date": "2026-11-30",
+    "notes": "XV2 Revamp Launcher 1.4.3 for Revamp 6.0.0 Beta. Fixes repeat downloads, resumes verified cached parts, checks SHA-256, and resolves final GitHub asset URLs. Installs encrypted Revamp through the embedded installer into a separate game copy using administrator-issued access keys. Every publication uses independent encryption material. Retains friends, supporters, theme colors and the five-row roster. Adds ettcr to the in-game Voice Actors and Partners credits. Migrates the retired official server address.",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.3-6aba2676/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.3-6aba2676",
+    "fileName": "Xenoverse-2-Revamp-Launcher.exe",
+    "size": 22413312,
+    "sha256": "75bc65423c90b646366804bd7350b7a52535e030c8d65741a9b67a1989bb8e4f"
+  },
   "links": {
     "discord": "",
     "youtube": "",
     "twitter": "",
     "website": ""
   },
-  "vanilla": {
-    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
-    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
-    "accent": "#001f1c"
-  },
-  "store": {
-    "accent": "#6e6e6e"
-  },
-  "launcher": {
-    "version": "1.4.3",
-    "date": "2026-11-30",
-    "notes": "Launcher 1.4.3 for Revamp 6.0.0 Beta. Fixes repeated-download recovery, GitHub draft asset URLs and official server migration. Preserves verified cached parts and checks SHA-256. Installs encrypted Revamp through the embedded installer into a separate game copy, with administrator-issued access keys. Retains friends, supporters and theme colors. Adds ettcr to the in-game Voice Actors and Partners credits.",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.3-2ad68238/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.3-2ad68238",
-    "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 22412800,
-    "sha256": "aec2ea43da3cece600180da4fe3bfca3d41136d9728c5e6c5560fc01bd6ca52c"
-  },
+  "news": [],
   "packages": [
     {
       "id": "dragon-ball-xenoverse-2-mods",
@@ -144,7 +141,7 @@
       "release": {
         "version": "4.8",
         "date": "2026-11-27",
-        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline & online).",
+        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline \u0026 online).",
         "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-xv2-patcher-v4.8/XV2.Patcher.4.8.zip",
         "fileName": "XV2 Patcher 4.8.zip",
         "size": 790070,
@@ -152,13 +149,16 @@
       }
     }
   ],
-  "news": [],
-  "admins": [
-    {
-      "id": "1440707597945667695",
-      "name": "عزوز خرا",
-      "addedBy": "NIX4",
-      "date": "2026-11-27"
-    }
-  ]
+  "presenceImage": "",
+  "schema": 1,
+  "server": "https://xv2-revamp-keys.onrender.com",
+  "store": {
+    "accent": "#6e6e6e"
+  },
+  "updatedAt": "2026-11-30T06:08:33Z",
+  "vanilla": {
+    "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
+    "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
+    "accent": "#001f1c"
+  }
 }
