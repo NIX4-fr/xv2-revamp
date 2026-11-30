@@ -10,14 +10,14 @@
   "background": "",
   "discordClientId": "1575916672081076437",
   "launcher": {
-    "version": "1.4.4",
+    "version": "1.4.5",
     "date": "2026-11-30",
-    "notes": "Fix missing base shaders during installation on clean Xenoverse 2 1.27; preserve existing shader modifications. Support a persistent separate Revamp game folder and encrypted download cache on another drive. Includes Revamp 6.0.0 Beta integrated installer.",
-    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.4-855c111b/Xenoverse-2-Revamp-Launcher.exe",
-    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.4-855c111b",
+    "notes": "Fix console windows appearing while preparing and launching the integrated Revamp installer. Keep installer startup error details in the launcher instead of leaving an empty console. Verified the installer interface becomes visible with no console allocated. Includes the shader fix for Xenoverse 2 1.27.",
+    "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/launcher-v1.4.5-6800f783/Xenoverse-2-Revamp-Launcher.exe",
+    "page": "https://github.com/NIX4-fr/xv2-revamp/releases/tag/launcher-v1.4.5-6800f783",
     "fileName": "Xenoverse-2-Revamp-Launcher.exe",
-    "size": 22443008,
-    "sha256": "b5f93c6b48495ffbe1891ab381a44ecbe9f7cfb597fedfdd4b2fdfc9ef30a0b2"
+    "size": 22447616,
+    "sha256": "124d8e679e3fd501cd49e98082da92129b265c06eec5ea1797e9e88ea5f32f08"
   },
   "links": {
     "discord": "",
@@ -142,7 +142,7 @@
       "release": {
         "version": "4.8",
         "date": "2026-11-27",
-        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline & online).",
+        "notes": "XV2 Patcher 4.8 — مطلوب للعب بالمودات (أوفلاين وأونلاين).\nRequired to play with mods (offline \u0026 online).",
         "url": "https://github.com/NIX4-fr/xv2-revamp/releases/download/pkg-xv2-patcher-v4.8/XV2.Patcher.4.8.zip",
         "fileName": "XV2 Patcher 4.8.zip",
         "size": 790070,
@@ -156,7 +156,7 @@
   "store": {
     "accent": "#6e6e6e"
   },
-  "updatedAt": "2026-11-30T11:31:42.0155212Z",
+  "updatedAt": "2026-11-30T11:53:58Z",
   "vanilla": {
     "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
     "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
