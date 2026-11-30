@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updatedAt": "2026-11-30T05:07:27Z",
-  "server": "https://xv2-revamp-server.onrender.com",
+  "server": "https://xv2-revamp-keys.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
   "presenceImage": "",
@@ -50,7 +50,7 @@
       "id": "revamp",
       "type": "revamp",
       "name": "Revamp Xenoverse 2",
-      "label": "6.0.0",
+      "label": "6.0.0 BETA",
       "locked": true,
       "accent": "#2f8bff",
       "iconShape": "rounded",
@@ -127,7 +127,8 @@
       },
       "installer": "Revamp Xenoverse 2 Installer.exe",
       "dataFile": "Revamp Xenoverse 2 Installer.installinfo",
-      "modVersion": "6.0.0 Beta"
+      "modVersion": "6.0.0 Beta",
+      "comingSoon": true
     },
     {
       "id": "xv2-patcher",
