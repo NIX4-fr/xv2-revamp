@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-30T18:02:04Z",
+  "updatedAt": "2026-12-05T10:15:25Z",
   "server": "https://xv2-revamp-keys.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -159,6 +159,12 @@
       "name": "al3rab ettcr",
       "addedBy": "NIX4",
       "date": "2026-11-30"
+    },
+    {
+      "id": "698499233648738314",
+      "name": "بدر عم عزوز",
+      "addedBy": "NIX4",
+      "date": "2026-12-05"
     }
   ]
 }
