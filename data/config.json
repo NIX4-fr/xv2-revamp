@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-06T16:31:56Z",
+  "updatedAt": "2026-12-20T15:38:34Z",
   "server": "https://xv2-revamp-keys.onrender.com",
   "background": "",
   "discordClientId": "1575916672081076437",
@@ -25,22 +25,6 @@
     "sha256": "72439c7a3cc578389851b41a3f4c2f32eb23d3fa020e54b0ac435d8c7c0e549f"
   },
   "packages": [
-    {
-      "id": "dragon-ball-xenoverse-2-mods",
-      "type": "files",
-      "name": "DRAGON BALL XENOVERSE 2",
-      "label": "MODS",
-      "locked": false,
-      "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
-      "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
-      "accent": "#ffffff",
-      "enabled": true,
-      "installRoot": "game",
-      "installPath": "",
-      "extract": true,
-      "playable": true,
-      "release": null
-    },
     {
       "id": "revamp",
       "type": "revamp",
@@ -124,6 +108,22 @@
       "installer": "Revamp Xenoverse 2 Installer.exe",
       "dataFile": "Revamp Xenoverse 2 Installer.installinfo",
       "modVersion": "6.0.0 Beta"
+    },
+    {
+      "id": "dragon-ball-xenoverse-2-mods",
+      "type": "files",
+      "name": "DRAGON BALL XENOVERSE 2",
+      "label": "MODS",
+      "locked": false,
+      "icon": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/235d1200605997d12e5691183c4cd986f4a5c4d0/data/images/20261127-180655-a0062d.jpg",
+      "banner": "https://raw.githubusercontent.com/NIX4-fr/xv2-revamp/603565d152515cb89b59658ab54b9178aa74feda/data/images/20261127-180914-d55b50.jpg",
+      "accent": "#ffffff",
+      "enabled": true,
+      "installRoot": "game",
+      "installPath": "",
+      "extract": true,
+      "playable": true,
+      "release": null
     },
     {
       "id": "xv2-patcher",
